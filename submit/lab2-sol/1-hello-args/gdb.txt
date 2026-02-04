@@ -1,0 +1,132 @@
++start bart lisa
+Temporary breakpoint 1 at 0x1192: file hello.c, line 17.
+Starting program: /import/home/ccalandra1/i220/submit/lab2-sol/1-hello-args/hello bart lisa
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Temporary breakpoint 1, main (argc=3, argv=0x7fffffffe018) at hello.c:17
+17	  if ((argc = 1)) {
++1
+Undefined command: "1".  Try "help".
++l
+12	 * an array giving those arguments as C strings.
+13	 */
+14	int
+15	main(int argc, const char *argv[])
+16	{
+17	  if ((argc = 1)) {
+18	    fprintf(stderr, "usage: %s NAME...\n", argv[0]);
+19	    exit(1);
+20	  }
+21	  else {
++l
+22	    for (int i = 0; i <= argc; i++) {
+23	      say_hello(argv[i]);
+24	    }
+25	  }
+26	  return 0;
+27	}
++f
+#0  main (argc=3, argv=0x7fffffffe018) at hello.c:17
+17	  if ((argc = 1)) {
++l18
+Undefined command: "l18".  Try "help".
++l 18
+13	 */
+14	int
+15	main(int argc, const char *argv[])
+16	{
+17	  if ((argc = 1)) {
+18	    fprintf(stderr, "usage: %s NAME...\n", argv[0]);
+19	    exit(1);
+20	  }
+21	  else {
+22	    for (int i = 0; i <= argc; i++) {
++l 18
+13	 */
+14	int
+15	main(int argc, const char *argv[])
+16	{
+17	  if ((argc = 1)) {
+18	    fprintf(stderr, "usage: %s NAME...\n", argv[0]);
+19	    exit(1);
+20	  }
+21	  else {
+22	    for (int i = 0; i <= argc; i++) {
++f
+#0  main (argc=3, argv=0x7fffffffe018) at hello.c:17
+17	  if ((argc = 1)) {
++p argc
+$1 = 3
++n
+18	    fprintf(stderr, "usage: %s NAME...\n", argv[0]);
++p argc
+$2 = 1
++q
++start bart lisa
+Temporary breakpoint 1 at 0x1192: file hello.c, line 17.
+Starting program: /import/home/ccalandra1/i220/submit/lab2-sol/1-hello-args/hello bart lisa
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Temporary breakpoint 1, main (argc=3, argv=0x7fffffffe018) at hello.c:17
+17	  if ((argc == 1)) {
++b say_hello
+Breakpoint 2 at 0x555555555165: file hello.c, line 7.
++n
+22	    for (int i = 0; i <= argc; i++) {
++p argc
+$1 = 3
++c
+Continuing.
+
+Breakpoint 2, say_hello (name=0x7fffffffe2cc "/import/home/ccalandra1/i220/submit/lab2-sol/1-hello-args/hello") at hello.c:7
+7	  printf("hello %s\n", name);
++p argc
+No symbol "argc" in current context.
++p name
+$2 = 0x7fffffffe2cc "/import/home/ccalandra1/i220/submit/lab2-sol/1-hello-args/hello"
++backtrace
+#0  say_hello (name=0x7fffffffe2cc "/import/home/ccalandra1/i220/submit/lab2-sol/1-hello-args/hello") at hello.c:7
+#1  0x00005555555551ef in main (argc=3, argv=0x7fffffffe018) at hello.c:23
++p argc
+No symbol "argc" in current context.
++up
+#1  0x00005555555551ef in main (argc=3, argv=0x7fffffffe018) at hello.c:23
+23	      say_hello(argv[i]);
++p argc
+$3 = 3
++p argv
+$4 = (const char **) 0x7fffffffe018
++p i
+$5 = 0
++down
+#0  say_hello (name=0x7fffffffe2cc "/import/home/ccalandra1/i220/submit/lab2-sol/1-hello-args/hello") at hello.c:7
+7	  printf("hello %s\n", name);
++p name
+$6 = 0x7fffffffe2cc "/import/home/ccalandra1/i220/submit/lab2-sol/1-hello-args/hello"
++c
+Continuing.
+
+Breakpoint 2, say_hello (name=0x7fffffffe30c "bart") at hello.c:7
+7	  printf("hello %s\n", name);
++p name
+$7 = 0x7fffffffe30c "bart"
++display name
+1: name = 0x7fffffffe30c "bart"
++c
+Continuing.
+
+Breakpoint 2, say_hello (name=0x7fffffffe311 "lisa") at hello.c:7
+7	  printf("hello %s\n", name);
+1: name = 0x7fffffffe311 "lisa"
++c
+Continuing.
+
+Breakpoint 2, say_hello (name=0x0) at hello.c:7
+7	  printf("hello %s\n", name);
+1: name = 0x0
++c
+Continuing.
+[Inferior 1 (process 343620) exited normally]
++q
