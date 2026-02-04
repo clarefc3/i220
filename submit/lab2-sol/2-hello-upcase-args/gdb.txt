@@ -1,0 +1,75 @@
++start lisa bart
+No symbol table loaded.  Use the "file" command.
++f
+No stack.
++start lisa bart
+No symbol table loaded.  Use the "file" command.
++q
++start lisa bart
+Temporary breakpoint 1 at 0x12c6: file hello.c, line 35.
+Starting program: /import/home/ccalandra1/i220/submit/lab2-sol/2-hello-upcase-args/hello lisa bart
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Temporary breakpoint 1, main (argc=3, argv=0x7fffffffe008) at hello.c:35
+35	  if (argc == 1) {
++p argc
+$1 = 3
++b upcase_words
+Breakpoint 2 at 0x555555555199: file hello.c, line 13.
++l
+30	}
+31	
+32	int
+33	main(int argc, const char *argv[])
+34	{
+35	  if (argc == 1) {
+36	    fprintf(stderr, "usage: %s NAME...\n", argv[0]);
+37	    exit(1);
+38	  }
+39	  else {
++l
+40	    for (int i = 1; i < argc; i++) {
+41	      const char *name = argv[i];
+42	      char friendlyName[strlen(name)];
+43	      upcase_words(name, friendlyName);
+44	      say_hello(friendlyName);
+45	    }
+46	  }
+47	  return 0;
+48	}
++l
+Line number 49 out of range; hello.c has 48 lines.
++f
+#0  main (argc=3, argv=0x7fffffffe008) at hello.c:35
+35	  if (argc == 1) {
++n
+40	    for (int i = 1; i < argc; i++) {
++c
+Continuing.
+
+Breakpoint 2, upcase_words (in=0x7fffffffe2fe "lisa", out=0x7fffffffde80 "\001") at hello.c:13
+13	  int inWord = 0;
++p in
+$2 = 0x7fffffffe2fe "lisa"
++display in
+1: in = 0x7fffffffe2fe "lisa"
++n
+14	  int n = strlen(in);
+1: in = 0x7fffffffe2fe "lisa"
++c
+Continuing.
+
+Breakpoint 2, upcase_words (in=0x7fffffffe303 "bart", out=0x7fffffffde80 "Lisa") at hello.c:13
+13	  int inWord = 0;
+1: in = 0x7fffffffe303 "bart"
++n
+14	  int n = strlen(in);
+1: in = 0x7fffffffe303 "bart"
++display out
+2: out = 0x7fffffffde80 "Lisa"
++n
+15	  for (int i = 0; i < n; i++) {
+1: in = 0x7fffffffe303 "bart"
+2: out = 0x7fffffffde80 "Lisa"
++q

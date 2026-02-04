@@ -11,7 +11,7 @@ void
 upcase_words(const char in[], char out[])
 {
   int inWord = 0;
-  int n = strlen(in);
+  int n = strlen(in) - 1;
   for (int i = 0; i < n; i++) {
     if (!inWord && isalpha(in[i])) {
       out[i] = toupper(in[i]);
