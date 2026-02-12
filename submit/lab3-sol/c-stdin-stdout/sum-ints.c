@@ -5,8 +5,8 @@
 
 /** Sum pairs of ints read from the first argument; if first arg is
  *  "-", then read from stdin.  Write line containing each sum to file
- *  specified by second argument.  If second argument is not
- *  specified, then write sum to stdout.
+ *  specified by second argument.  If second argument is "-", 
+ *  then write sum to stdout.
  */
 
 static void
@@ -33,8 +33,7 @@ main(int argc, const char *argv[])
     fprintf(stderr, "cannot read %s: %s\n", inName, strerror(errno));
     exit(1);
   }
-
-  FILE *out = argc < 3 ? stdout : fopen(argv[2], "w");
+  FILE *out = ((!argv[2]) || (strcmp(argv[2], "-") == 0)) ? stdout : fopen(argv[2], "w");
   if (!out) {
     fprintf(stderr, "cannot write %s: %s\n", argv[2], strerror(errno));
     exit(1);
