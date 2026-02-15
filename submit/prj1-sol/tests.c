@@ -312,7 +312,7 @@ main(void)
 
   is_verbose_unit_test = 1;
 
-  // byte_bit_mask_tests();
+  byte_bit_mask_tests();
   // get_log2_power_of_2_tests();
   // get_bit_index_tests();
   // get_byte_offset_tests();
