@@ -240,7 +240,17 @@ run_length(const Byte bytes[], unsigned nBytes, unsigned bitOffset)
 int
 text_to_morse(const Byte text[], unsigned nText, Byte morse[])
 {
-  //TODO
+  unsigned int textIndex = 0; 
+  unsigned int morseBitOffset = 0; 
+  for (textIndex = 0; textIndex < nText; textIndex++) { 
+	if (!isalnum(text[textIndex])) { 
+		continue; 
+	}
+	else { 
+		if (char_to_morse(text[textIndex}) == '.') { 
+			//
+		}
+  }
   return 0;
 }
 
