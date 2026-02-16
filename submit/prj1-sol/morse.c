@@ -127,7 +127,16 @@ morse_to_char(const char *code) {
 static inline unsigned
 byte_bit_mask(unsigned bitIndex)
 {
-  //TODO
+  if (BITS_PER_BYTE == 8) {
+	unsigned int i = 0b10000000;
+	i = (i >> bitIndex); 
+	return (0x00 | i); 
+  }
+  if (BITS_PER_BYTE == 16) { 
+	unsigned int i = 0b1000000000000000; 
+	i = (i >> bitIndex); 
+	return (0x0000 | i); 
+  }
   return 0;
 }
 
