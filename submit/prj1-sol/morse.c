@@ -212,8 +212,17 @@ set_bits_at_offset(Byte array[], unsigned bitOffset,
 static inline unsigned
 run_length(const Byte bytes[], unsigned nBytes, unsigned bitOffset)
 {
-  //TODO
-  return 0;
+  if (bitOffset >= (nBytes * BITS_PER_BYTE)) { 
+	return 0; 
+  }
+  else { 
+	unsigned int count = 0; 
+	unsigned int bit = get_bit_at_offset(bytes, bitOffset); 
+	for (unsigned int i = bitOffset; ((i < (nBytes * BITS_PER_BYTE)) && (get_bit_at_offset(bytes, i) == bit)); i++) { 
+		count += 1; 
+	}
+	return count;
+  }
 }
 
 
