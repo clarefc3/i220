@@ -183,11 +183,11 @@ get_bit_at_offset(const Byte array[], unsigned bitOffset)
 static inline void
 set_bit_at_offset(Byte array[], unsigned bitOffset, unsigned bit)
 {
-  if (bit == 0) { 
-	array[get_byte_offset(bitOffset)] = 0; 
+  if ((bit == 0) && (get_bit_at_offset(array, bitOffset) == 1)) {
+	array[get_byte_offset(bitOffset)] ^= (byte_bit_mask(get_bit_index(bitOffset))); 
   }
-  else if (bit == 1) { 
-	array[get_byte_offset(bitOffset)] = 1; 
+  else if ((bit == 1) && (get_bit_at_offset(array, bitOffset) == 0)) { 
+	array[get_byte_offset(bitOffset)] |= (byte_bit_mask(get_bit_index(bitOffset))); 
   }
 }
 
