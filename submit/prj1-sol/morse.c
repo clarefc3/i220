@@ -183,7 +183,12 @@ get_bit_at_offset(const Byte array[], unsigned bitOffset)
 static inline void
 set_bit_at_offset(Byte array[], unsigned bitOffset, unsigned bit)
 {
-  //TODO
+  if (bit == 0) { 
+	array[get_byte_offset(bitOffset)] = 0; 
+  }
+  else if (bit == 1) { 
+	array[get_byte_offset(bitOffset)] = 1; 
+  }
 }
 
 /** Set count bits in array[] starting at bitOffset to bit.  Return
