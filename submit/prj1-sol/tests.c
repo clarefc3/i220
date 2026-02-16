@@ -314,8 +314,8 @@ main(void)
 
   byte_bit_mask_tests();
   get_log2_power_of_2_tests();
-  // get_bit_index_tests();
-  // get_byte_offset_tests();
+  get_bit_index_tests();
+  get_byte_offset_tests();
   // get_bit_at_offset_tests();
   // set_bit_at_offset_tests();
   // set_bits_at_offset_tests();

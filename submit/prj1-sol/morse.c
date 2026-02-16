@@ -162,8 +162,7 @@ get_bit_index(unsigned bitOffset)
 static inline unsigned
 get_byte_offset(unsigned bitOffset)
 {
-  //TODO
-  return 0;
+  return bitOffset >>= (get_log2_power_of_2(BITS_PER_BYTE));
 }
 
 /** Return bit at offset bitOffset in array[]; i.e., return
