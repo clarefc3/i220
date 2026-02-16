@@ -171,8 +171,12 @@ get_byte_offset(unsigned bitOffset)
 static inline unsigned
 get_bit_at_offset(const Byte array[], unsigned bitOffset)
 {
-  //TODO
-  return 0;
+  if ((array[get_byte_offset(bitOffset)] & (byte_bit_mask(get_bit_index(bitOffset)))) != 0) { 
+	return 1; 
+  }
+  else { 
+	return 0; 
+  }
 }
 
 /** Set bit selected by bitOffset in array to bit. */
