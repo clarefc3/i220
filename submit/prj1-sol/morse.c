@@ -144,8 +144,11 @@ byte_bit_mask(unsigned bitIndex)
 static inline unsigned
 get_log2_power_of_2(unsigned powerOf2)
 {
-  //TODO
-  return 0;
+  int count = 0; 
+  for (unsigned int i = 1; i != powerOf2; i <<= 1) { 
+	  count++; 
+  }
+  return count;
 }
 
 /** Given a bitOffset return the bitIndex part of the bitOffset. */
