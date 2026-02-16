@@ -318,7 +318,7 @@ main(void)
   get_byte_offset_tests();
   get_bit_at_offset_tests();
   set_bit_at_offset_tests();
-  // set_bits_at_offset_tests();
+  set_bits_at_offset_tests();
   // run_length_tests();
 
   // text_to_morse_sos_test();

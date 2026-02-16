@@ -198,8 +198,11 @@ static inline unsigned
 set_bits_at_offset(Byte array[], unsigned bitOffset,
                    unsigned bit, unsigned count)
 {
-  //TODO
-  return 0;
+  unsigned int i = 0; 
+  for (i = bitOffset; i < (bitOffset + count); i++) { 
+	set_bit_at_offset(array, i, bit); 
+  }
+  return i;
 }
 
 /** Return count of run of identical bits starting at bitOffset
