@@ -247,18 +247,25 @@ text_to_morse(const Byte text[], unsigned nText, Byte morse[])
 		continue; 
 	}
 	else { 
-		if (char_to_morse(text[textIndex}) { 
-			for //for loop looping through string output from char_to_morse(), after each . or - has been mapped to morse[], end with two 0's(signals end of character) 
-			if ('.') { 
-				set_bit_at_offset(morse, morseBitOffset, 1); 
-				morseBitOffset++; 
-				set_bit_at_offset(morse, morseBitOffset, 0); 
-				morseBitOffset++; 
+		char str[] = char_to_morse(text[textIndex]); 
+		if (char_to_morse(text[textIndex])) { 
+			for (int i = 0; str[i] != '\0'; i++) {//for loop log through string output from char_to_morse(), after each . or - has been mapped to morse[], end with two 0's(signals end of character) 
+				if (str[i] == '.') { 
+					set_bit_at_offset(morse, morseBitOffset, 1) 
+					morseBitOffset++; 
+					set_bit_at_offset(morse, morseBitOffset, 0);
+					morseBitOffset++; 
+				}
+				else if (str[i] == '-') { 
+					set_bits_at_offset(morse, morseBitOffset, 1, 3);
+					morseBitOffset += 3; 
+				}
 			}
-			else if ('-') { 
-				set_bits_at_offset(morse, morseBitOffset, 1, 3);
-				morseBitOffset += 3; 
+			set_bits_at_offset(morse, morseBitOffset, 0, 2); 
+			morseBitOffset += 2; 
 		}
+		else if (!char_to_morse(text[textIndex])) { 
+			
   }
   return 0;
 }
