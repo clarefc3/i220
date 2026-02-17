@@ -243,12 +243,21 @@ text_to_morse(const Byte text[], unsigned nText, Byte morse[])
   unsigned int textIndex = 0; 
   unsigned int morseBitOffset = 0; 
   for (textIndex = 0; textIndex < nText; textIndex++) { 
-	if (!isalnum(text[textIndex])) { 
+	if ((textIndex == 0) && (!isalnum(text[textIndex]))) { 
 		continue; 
 	}
 	else { 
-		if (char_to_morse(text[textIndex}) == '.') { 
-			//
+		if (char_to_morse(text[textIndex}) { 
+			for //for loop looping through string output from char_to_morse(), after each . or - has been mapped to morse[], end with two 0's(signals end of character) 
+			if ('.') { 
+				set_bit_at_offset(morse, morseBitOffset, 1); 
+				morseBitOffset++; 
+				set_bit_at_offset(morse, morseBitOffset, 0); 
+				morseBitOffset++; 
+			}
+			else if ('-') { 
+				set_bits_at_offset(morse, morseBitOffset, 1, 3);
+				morseBitOffset += 3; 
 		}
   }
   return 0;
