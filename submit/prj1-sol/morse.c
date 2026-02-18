@@ -242,32 +242,69 @@ text_to_morse(const Byte text[], unsigned nText, Byte morse[])
 {
   unsigned int textIndex = 0; 
   unsigned int morseBitOffset = 0; 
-  for (textIndex = 0; textIndex < nText; textIndex++) { 
-	if ((textIndex == 0) && (!isalnum(text[textIndex]))) { 
+  for (textIndex = 0; text[textIndex]; textIndex++) { 
+	if ((textIndex == 0) && (!isalnum(text[textIndex]))) {
+		int count = 0; 
+		for (int i = textIndex; !char_to_morse(text[textIndex]); i++) { 
+			count++; 
+		}
+		textIndex += (count - 1); 
 		continue; 
 	}
 	else { 
-		char str[] = char_to_morse(text[textIndex]); 
-		if (char_to_morse(text[textIndex])) { 
-			for (int i = 0; str[i] != '\0'; i++) {//for loop log through string output from char_to_morse(), after each . or - has been mapped to morse[], end with two 0's(signals end of character) 
-				if (str[i] == '.') { 
-					set_bit_at_offset(morse, morseBitOffset, 1) 
+		const char *code = char_to_morse(text[textIndex]); 
+		if (code != NULL) {  
+			for (int codeIndex = 0; code[codeIndex] != '\0'; codeIndex++) { 
+				char dot = '.'; 
+				char dash = '-'; 
+				char sym = code[codeIndex];
+				const char *compare_dot = &dot; 
+				const char *compare_dash = &dash; 
+				const char *compare_sym = &sym; 
+				if (strcmp(compare_sym,compare_dot) == 0) { 
+					set_bit_at_offset(morse, morseBitOffset, 1); 
 					morseBitOffset++; 
 					set_bit_at_offset(morse, morseBitOffset, 0);
 					morseBitOffset++; 
 				}
-				else if (str[i] == '-') { 
+				else if (strcmp(compare_sym,compare_dash) == 0) { 
 					set_bits_at_offset(morse, morseBitOffset, 1, 3);
 					morseBitOffset += 3; 
+					set_bit_at_offset(morse, morseBitOffset, 0); 
+					morseBitOffset++; 
 				}
 			}
 			set_bits_at_offset(morse, morseBitOffset, 0, 2); 
 			morseBitOffset += 2; 
 		}
-		else if (!char_to_morse(text[textIndex])) { 
-			
+		else if (code == NULL) { 
+			set_bits_at_offset(morse, morseBitOffset, 0, 4); 
+			morseBitOffset += 4; 
+			int count = 0; 
+			for (int i = textIndex; !code; i++) { 
+				count++; 
+			}
+			textIndex += (count - 1); 
+		}
+	}
   }
-  return 0;
+  set_bits_at_offset(morse, morseBitOffset, 1, 3); 
+  morseBitOffset += 3; 
+  set_bit_at_offset(morse, morseBitOffset, 0); 
+  morseBitOffset++; 
+  set_bit_at_offset(morse, morseBitOffset, 1); 
+  morseBitOffset++; 
+  set_bit_at_offset(morse, morseBitOffset, 0); 
+  morseBitOffset++; 
+  set_bits_at_offset(morse, morseBitOffset, 1, 3); 
+  morseBitOffset += 3; 
+  set_bit_at_offset(morse, morseBitOffset, 0); 
+  morseBitOffset++; 
+  set_bit_at_offset(morse, morseBitOffset, 1); 
+  morseBitOffset++; 
+  set_bits_at_offset(morse, morseBitOffset, 0, 3); 
+  morseBitOffset += 3; 
+  return (morseBitOffset/BITS_PER_BYTE);
 }
 
 
