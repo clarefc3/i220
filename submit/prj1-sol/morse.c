@@ -242,7 +242,7 @@ text_to_morse(const Byte text[], unsigned nText, Byte morse[])
 {
   unsigned int textIndex = 0; 
   unsigned int morseBitOffset = 0; 
-  for (textIndex = 0; text[textIndex]; textIndex++) { 
+  for (textIndex = 0; textIndex < nText; textIndex++) { 
 	if ((textIndex == 0) && (!isalnum(text[textIndex]))) {
 		int count = 0; 
 		for (int i = textIndex; !char_to_morse(text[textIndex]); i++) { 
