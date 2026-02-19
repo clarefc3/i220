@@ -320,6 +320,11 @@ text_to_morse(const Byte text[], unsigned nText, Byte morse[])
 int
 morse_to_text(const Byte morse[], unsigned nMorse, Byte text[])
 {
-  //TODO
+  unsigned morseBitOffset 0; 
+  unsigned char array[5]; 
+  nArray = sizeof(array)/sizeof(array[0]); 
+  get_bit_at_offset(morse, morseBitOffset); 
+  run_length(morse, nMorse, morseBitOffset); 
+
   return 0;
 }
