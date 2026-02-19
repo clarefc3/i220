@@ -71,8 +71,10 @@ add_line(const Line *last, const Point *pt0, const Point *pt1)
 static void
 free_lines(const Line *lines)
 {
-  for (const Line *p = lines; p != NULL; p = p->succ) {
+  const void *p1; 
+  for (const Line *p = lines; p != NULL; p = p1) { 
     free((void *)p->label);    //free label
+    p1 = p->succ; 
     free((void*)p);            //free Line node
   }
 }
