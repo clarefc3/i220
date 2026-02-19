@@ -56,7 +56,7 @@ main() {
   const unsigned long *longs = base; 
   const unsigned long *longs_end = end; 
   for (const unsigned long *p = longs; p < longs_end; p++) { 
-	  printf("longs[%td] = 0x%08x\n", p - longs, *p); 
+	  printf("longs[%td] = 0x%016lx\n", p - longs, *p); 
   }
   printf("\n"); 
 
