@@ -284,7 +284,8 @@ text_to_morse(const Byte text[], unsigned nText, Byte morse[])
 			for (int i = textIndex; !code; i++) { 
 				count++; 
 			}
-			textIndex += (count - 1); 
+			textIndex += (count - 1);
+		        continue; 	
 		}
 	}
   }
