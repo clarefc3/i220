@@ -241,11 +241,11 @@ int
 text_to_morse(const Byte text[], unsigned nText, Byte morse[])
 {
   unsigned int textIndex = 0; 
-  unsigned int morseBitOffset = 0; 
+  unsigned int morseBitOffset = 0;  
   for (textIndex = 0; textIndex < nText; textIndex++) { 
 	if ((textIndex == 0) && (!isalnum(text[textIndex]))) {
 		int count = 0; 
-		for (int i = textIndex; !char_to_morse(text[textIndex]); i++) { 
+		for (int i = textIndex; !isalnum(text[textIndex]); i++) { 
 			count++; 
 		}
 		textIndex += (count - 1); 
@@ -320,11 +320,14 @@ text_to_morse(const Byte text[], unsigned nText, Byte morse[])
 int
 morse_to_text(const Byte morse[], unsigned nMorse, Byte text[])
 {
-  unsigned morseBitOffset 0; 
+	/**
+  unsigned morseBitOffset = 0; 
   unsigned char array[5]; 
   nArray = sizeof(array)/sizeof(array[0]); 
   get_bit_at_offset(morse, morseBitOffset); 
   run_length(morse, nMorse, morseBitOffset); 
+  */
+  //TODO
 
   return 0;
 }
