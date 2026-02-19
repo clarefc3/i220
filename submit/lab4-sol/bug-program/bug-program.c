@@ -20,10 +20,10 @@ static KeyValueNode *
 add_key_value(KeyValueNode *keyValues, const char *k, int v)
 {
   //allocate storage for new KeyValue struct
-  KeyValueNode *kv = malloc_chk(sizeof(KeyValueNode *));
+  KeyValueNode *kv = malloc_chk(sizeof(KeyValueNode));
 
   //allocate storage for string pointed to by k
-  char *s = malloc_chk(strlen(k));
+  char *s = malloc_chk(strlen(k) + 1);
 
   strcpy(s, k);  //copy string k into newly allocated memory pointed to by s
 
@@ -40,8 +40,11 @@ static void
 free_key_values(KeyValueNode *keyValues)
 {
   //go thru chain of keyValues
-  for (KeyValueNode *p = keyValues; p != NULL; p = p->succ) {
-    free(p); //free KeyValue struct
+  static KeyValueNode *p1; 
+  for (KeyValueNode *p = keyValues; p != NULL; p = p1) {
+    free((void *)p->key);
+    p1 = p->succ; 
+    free((void*)p); //free KeyValue struct
   }
 }
 
@@ -51,10 +54,10 @@ free_key_values(KeyValueNode *keyValues)
 static KeyValueNode *
 make_key_values(void) {
   const char *keys[] = {
-    "twas", "brillig", "and", "the", "slithy", "toves",
-    "did", "gyre", "and", "gimble", "in", "the", "wabe",
-    "all", "mimsy", "were", "the", "borogoves",
-    "and", "the", "mome", "raths", "outgrabe",
+    "twas", "brillig", "and", "the", "slithy", "toves", 
+    "did", "gyre", "and", "gimble", "in", "the", "wabe", 
+    "all", "mimsy", "were", "the", "borogoves", 
+    "and", "the", "mome", "raths", "outgrabe"
   };
   KeyValueNode *p = NULL;
   for (int i = 0; i < sizeof(keys)/sizeof(keys[0]); i++) {
