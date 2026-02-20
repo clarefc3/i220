@@ -248,30 +248,31 @@ text_to_morse(const Byte text[], unsigned nText, Byte morse[])
 	  textIndex++; 
   }
   while (textIndex < nText) { //loops through rest of text[] 
-	const char *code = char_to_morse(text[textIndex]); 
-	if (code != NULL) {  
-		int codeIndex = 0; 
-		while (code[codeIndex] != '\0') {
-			const char sym = code[codeIndex++];
-			if (sym == '.') { 
+	const char *code = char_to_morse(text[textIndex]); //char_to_morse returns a pointer, but treat it as an array with null being last element 
+	if (code != NULL) {  //if char_to_morse returns something 
+		int codeIndex = 0; // start at beginning of array 
+		while (code[codeIndex] != '\0') { //loop until end of array (null character) 
+			const char sym = code[codeIndex]; //set sym = to first element of .- array 
+			if (sym == '.') { //check if dot 
 				set_bits_at_offset(morse, morseBitOffset, 1, 1);  
 				set_bits_at_offset(morse, morseBitOffset, 0, 1);
 			}
-			else if (sym == '-') { 
+			else if (sym == '-') { //check if dash 
 				set_bits_at_offset(morse, morseBitOffset, 1, 3); 
 				set_bits_at_offset(morse, morseBitOffset, 0, 1); 
 			}
+			codeIndex++; 
 		}
-		set_bits_at_offset(morse, morseBitOffset, 0, 2);  
+		set_bits_at_offset(morse, morseBitOffset, 0, 2);  //end of character in text 
 	}
-	else if (code == NULL) { 
-		set_bits_at_offset(morse, morseBitOffset, 0, 4); 
-		while (!isalnum(text[textIndex])) { 
+	else if (code == NULL) { //if char_to_morse is null, 
+		set_bits_at_offset(morse, morseBitOffset, 0, 4); //end of word
+		while (!isalnum(text[textIndex])) { //ignore non-alphanumerics at start of new word
 			textIndex++; 
 		}
 	}
   }
-  return (morseBitOffset/BITS_PER_BYTE);
+  return (morseBitOffset/BITS_PER_BYTE); //returns number of bytes in morse
 }
 
 
