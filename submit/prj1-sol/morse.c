@@ -203,7 +203,7 @@ set_bits_at_offset(Byte array[], unsigned bitOffset,
 	set_bit_at_offset(array, bitOffset, bit); 
 	bitOffset++; 
   }
-  return bitOffset;
+  return i;
 }
 
 /** Return count of run of identical bits starting at bitOffset
@@ -305,11 +305,14 @@ morse_to_text(const Byte morse[], unsigned nMorse, Byte text[])
   unsigned morseBitOffset = 0; 
   unsigned textIndex = 0; 
   unsigned maxBit = ((nMorse - 1)/BITS_PER_BYTE); 
+  char charcode[5]; 
   while ((morseBitOffset < maxBit) && (get_bit_at_offset(morse, morseBitOffset) == 0)) { 
 	  morseBitOffset++; 
   }
   while(morseBitOffset < maxBit) { 
-	char array[5] = {0}; 
+	for (int i = 0; i < 5; i++) { //reset array for new char
+		charcode[i] = '+'; 
+	}
 	for (int i = 0; i < 5; i++) { 
 		unsigned int run = run_length(morse, nMorse, morseBitOffset); 
 		unsigned int bit = get_bit_at_offset(morse, morseBitOffset); 
@@ -317,47 +320,49 @@ morse_to_text(const Byte morse[], unsigned nMorse, Byte text[])
 			if (run == 1) { 
 				morseBitOffset++; 
 			}
-			else if (run == 3) { 
+			else if (run == 3) { //end of char
 				morseBitOffset += 3; 
-				array[i] = '\0'; 
-				text[textIndex] = morse_to_char(array); 
+				charcode[i] = '\0'; 
+				text[textIndex] = morse_to_char(charcode); //translate char
 				textIndex++; 
 			}
-			else if (run == 7) { 
+			else if (run == 7) { //end of word (& char)
 				morseBitOffset += 7; 
-				array[i] = '\0'; 
-				text[textIndex] = morse_to_char(array); 
+				charcode[i] = '\0'; 
+				text[textIndex] = morse_to_char(charcode); //translate char
 				textIndex++; 
-				text[textIndex] = ' '; 
+				text[textIndex] = ' '; //add space 
 				textIndex++; 
 			}
-			else if (run > 7) { 
+			else if (run > 7) { //either end of phrase or error 
 				morseBitOffset += run; 
 				if (morseBitOffset >= maxBit) { 
-					break; 
+					break; //exit bc phrase is over 
 				}
 				else { 
-					return -1; 
+					return -1; //returns error 
 				}
 			}
-			else { 
+			else { //if run !=1,3,7 but still < 7 
 				if (morseBitOffset + run < maxBit) {
-					return -1; 
+					return -1; //returns error 
 				}
 			}
 		}
+		run = run_length(morse, nMorse, morseBitOffset); 
+		bit = get_bit_at_offset(morse, morseBitOffset); 
 		if (bit == 1) { 
 			if (run == 1) { 
-	 			array[i] = '.'; 
+	 			charcode[i] = '.'; 
   			}
   			else if (run == 3) { 
-				array[i] = '-'; 
+				charcode[i] = '-'; 
   			}
   			else if ((run != 1) && (run != 3)) { 
 	  			return -1; 
   			}
-		}	
+		}
 	}
   }
-  return sizeof(text); 
+  return (int)(sizeof(text)); 
 }
