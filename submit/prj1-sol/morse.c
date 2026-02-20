@@ -350,13 +350,24 @@ morse_to_text(const Byte morse[], unsigned nMorse, Byte text[])
 		else if (run == 3) { //indicates end of a char 
 			charcode[charIndex] = '\0'; 
 			charIndex = 0; //reset charcode index
-			text[textIndex++] = morse_to_char(charcode); //transl to char 
+			unsigned char letter = morse_to_char(charcode); 
+			if (letter == '\0') { 
+				break; } 
+			else { 
+				text[textIndex++] = letter; //transl to char 
+			}
 		}
 		else if (run == 7) { //indicates end of a word 
 			charcode[charIndex] = '\0'; 
 			charIndex = 0; //reset charcode index
-			text[textIndex++] = morse_to_char(charcode); //transl to char
-			text[textIndex++] = ' '; //add a space 
+			unsigned char letter = morse_to_char(charcode); 
+			if (letter == '\0') { 
+				break; 
+			}
+			else { 
+				text[textIndex++] = letter; //transl to char
+				text[textIndex++] = ' '; //add a space 
+			}
 		}
 		morseBitOffset += run; 
 	}
