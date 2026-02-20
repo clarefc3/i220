@@ -251,7 +251,7 @@ text_to_morse(const Byte text[], unsigned nText, Byte morse[])
 	Byte c = text[textIndex++]; 
 	const char *code = char_to_morse(c); 
 	if (code != NULL) {  //if char_to_morse returns something 
-		int codeIndex = 0; // start at beginning of array 
+		unsigned codeIndex = 0; // start at beginning of array 
 		while (code[codeIndex] != '\0') { //loop until end of array (null character) 
 			const char sym = code[codeIndex++]; //set sym = to first elem
 			if (sym == '.') { //check if dot 
@@ -272,16 +272,36 @@ text_to_morse(const Byte text[], unsigned nText, Byte morse[])
 	}
 	else { //if char_to_morse is null 
 		set_bits_at_offset(morse, morseBitOffset, 0, 4); //end of word
-		morseBitOffset += 4;
+		morseBitOffset += 4; 
+		while (textIndex < nText && (!isalnum(text[textIndex]))) { 
+			textIndex++; 
+		}
 	}
-	if (c == '\0') { 
-		break; 
-	}
-  } 
+  }
+  const char *code = char_to_morse('\0'); 
+  if (code != NULL) { 
+	 unsigned codeIndex = 0; 
+	 while (code[codeIndex] != '\0') { 
+		 const char sym = code[codeIndex++]; 
+		 if (sym == '.') { //check if dot 
+			 set_bits_at_offset(morse, morseBitOffset, 1, 1);
+			        morseBitOffset++; 	
+                                set_bits_at_offset(morse, morseBitOffset, 0, 1);
+                                morseBitOffset++; 
+		 }
+                 else if (sym == '-') { //check if dash 
+                                set_bits_at_offset(morse, morseBitOffset, 1, 3); 
+				morseBitOffset += 3; 
+				set_bits_at_offset(morse, morseBitOffset, 0, 1); 
+				morseBitOffset++; 
+		 }
+	 }
+  }
+
+
   return ((morseBitOffset + (BITS_PER_BYTE - 1))/BITS_PER_BYTE); //returns number of bytes in morse
 }
-
-
+                         
 /** Convert AR-prosign terminated binary Morse encoding in
  *  morse[nMorse] into text in text[].  It is assumed that array
  *  text[] is large enough to represent the decoding of the code in
