@@ -322,7 +322,7 @@ main(void)
   run_length_tests();
 
   text_to_morse_sos_test();
-  //morse_to_text_sos_test();
+  morse_to_text_sos_test();
 
   return n_fails_unit_test;
 }
