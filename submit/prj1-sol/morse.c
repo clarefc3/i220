@@ -356,6 +356,7 @@ morse_to_text(const Byte morse[], unsigned nMorse, Byte text[])
 			else { 
 				text[textIndex++] = letter; //transl to char 
 			}
+			morseBitOffset += run; 
 		}
 		else if (run == 7) { //indicates end of a word 
 			charcode[charIndex] = '\0'; 
@@ -368,10 +369,17 @@ morse_to_text(const Byte morse[], unsigned nMorse, Byte text[])
 				text[textIndex++] = letter; //transl to char
 				text[textIndex++] = ' '; //add a space 
 			}
+			morseBitOffset += run; 
 		}
-		morseBitOffset += run; 
+		else { 
+			if((morseBitOffset + run) >= maxBits) { 
+				break; 
+			}
+			else { 
+				return -1; 
+			}
+		}
 	}
-	morseBitOffset++; //increment bitoffset in morse array 
   }
   return textIndex; 
 }
