@@ -197,12 +197,13 @@ set_bit_at_offset(Byte array[], unsigned bitOffset, unsigned bit)
 static inline unsigned
 set_bits_at_offset(Byte array[], unsigned bitOffset,
                    unsigned bit, unsigned count)
-{
-  unsigned int i = 0; 
-  for (i = bitOffset; i < (bitOffset + count); i++) { 
-	set_bit_at_offset(array, i, bit); 
+{ 
+  unsigned int i = bitOffset + count; 
+  while (bitOffset < i) { 
+	set_bit_at_offset(array, bitOffset, bit); 
+	bitOffset++; 
   }
-  return i;
+  return bitOffset;
 }
 
 /** Return count of run of identical bits starting at bitOffset
@@ -243,39 +244,33 @@ text_to_morse(const Byte text[], unsigned nText, Byte morse[])
   unsigned int textIndex = 0; //initialize textIndex variable to iterate through text array 
   unsigned int morseBitOffset = 0; //bitoffset to edit morse array 
 
-  while (!isalnum(text[textIndex])) { 
+  while (!isalnum(text[textIndex])) { //skips any non-alphanumeric prefix of text[]
 	  textIndex++; 
   }
-  for (textIndex = 0; textIndex < nText; textIndex++) { //overall for loop starts at 
+  while (textIndex < nText) { //loops through rest of text[] 
 	const char *code = char_to_morse(text[textIndex]); 
 	if (code != NULL) {  
 		int codeIndex = 0; 
 		while (code[codeIndex] != '\0') {
 			const char sym = code[codeIndex++];
 			if (sym == '.') { 
-				set_bit_at_offset(morse, morseBitOffset, 1); 
-				morseBitOffset++; 
-				set_bit_at_offset(morse, morseBitOffset, 0);
-				morseBitOffset++; 
+				set_bits_at_offset(morse, morseBitOffset, 1, 1);  
+				set_bits_at_offset(morse, morseBitOffset, 0, 1);
 			}
 			else if (sym == '-') { 
-				set_bits_at_offset(morse, morseBitOffset, 1, 3);
-				morseBitOffset += 3; 
-				set_bit_at_offset(morse, morseBitOffset, 0); 
-				morseBitOffset++; 
+				set_bits_at_offset(morse, morseBitOffset, 1, 3); 
+				set_bits_at_offset(morse, morseBitOffset, 0, 1); 
 			}
 		}
-		set_bits_at_offset(morse, morseBitOffset, 0, 2); 
-		morseBitOffset += 2; 
+		set_bits_at_offset(morse, morseBitOffset, 0, 2);  
 	}
 	else if (code == NULL) { 
 		set_bits_at_offset(morse, morseBitOffset, 0, 4); 
-		morseBitOffset += 4;  
-		for (int i = textIndex; !code; i++) { 
+		while (!isalnum(text[textIndex])) { 
 			textIndex++; 
 		}
 	}
-}
+  }
   return (morseBitOffset/BITS_PER_BYTE);
 }
 
