@@ -65,15 +65,6 @@ hello.c:
    0x0000555555555202 <+135>:	leave
    0x0000555555555203 <+136>:	ret
 End of assembler dump.
-Quit
-+start joe
-Program not restarted.
-+b 0x00005555555551bf
-Function "0x00005555555551bf" not defined.
-+b cmp
-Function "cmp" not defined.
-+b for
-Function "for" not defined.
 +b *0x00005555555551f8
 Breakpoint 2 at 0x5555555551f8: file hello.c, line 20.
 +display /i $pc
@@ -97,42 +88,7 @@ Breakpoint 2, 0x00005555555551f8 in main (argc=2, argv=0x7fffffffe068) at hello.
 => 0x5555555551f8 <main+125>:	cmp    -0x14(%rbp),%eax
 +p i
 $2 = 2
-+i reg
-rax            0x2                 2
-rbx            0x7fffffffe068      140737488347240
-rcx            0x0                 0
-rdx            0x0                 0
-rsi            0x5555555592a0      93824992252576
-rdi            0x7fffffffd9b0      140737488345520
-rbp            0x7fffffffdf50      0x7fffffffdf50
-rsp            0x7fffffffdf30      0x7fffffffdf30
-r8             0x55555557a000      93824992387072
-r9             0x73                115
-r10            0x0                 0
-r11            0x202               514
-r12            0x0                 0
-r13            0x7fffffffe080      140737488347264
-r14            0x555555557dd8      93824992247256
-r15            0x7ffff7ffd020      140737354125344
-rip            0x5555555551f8      0x5555555551f8 <main+125>
-eflags         0x202               [ IF ]
-cs             0x33                51
-ss             0x2b                43
-ds             0x0                 0
-es             0x0                 0
-fs             0x0                 0
-gs             0x0                 0
-k0             0x0                 0
-k1             0x0                 0
-k2             0x0                 0
-k3             0x0                 0
-k4             0x0                 0
-k5             0x0                 0
-k6             0x0                 0
-k7             0x0                 0
-+set $rax = $rax-1
-+p i
-$3 = 2
++set $eax = $eax-1
 +i reg
 rax            0x1                 1
 rbx            0x7fffffffe068      140737488347240
@@ -173,7 +129,9 @@ Breakpoint 2, 0x00005555555551f8 in main (argc=2, argv=0x7fffffffe068) at hello.
 20	  for (int i = 1; i < argc; i++) {
 1: x/i $pc
 => 0x5555555551f8 <main+125>:	cmp    -0x14(%rbp),%eax
++q
+Not confirmed.
 +c
 Continuing.
-[Inferior 1 (process 669603) exited normally]
+[Inferior 1 (process 678013) exited normally]
 +q

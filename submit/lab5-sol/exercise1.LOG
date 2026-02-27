@@ -143,3 +143,9 @@ Disassembly of section .fini:
 exit
 
 Script done on 2026-02-24 18:03:42-05:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-02-26 21:08:17-05:00 [TERM="xterm" TTY="/dev/pts/3" COLUMNS="80" LINES="24"]
+[?2004h]0;ccalandra1@remote07: ~/i220/submit/lab5-sol[01;32mccalandra1@remote07[00m:[01;34m~/i220/submit/lab5-sol[00m$ objdump -d -s -x hello > hello.objdu mp
+[?2004l[?2004h]0;ccalandra1@remote07: ~/i220/submit/lab5-sol[01;32mccalandra1@remote07[00m:[01;34m~/i220/submit/lab5-sol[00m$ [?2004l
+exit
+
+Script done on 2026-02-26 21:09:20-05:00 [COMMAND_EXIT_CODE="0"]
