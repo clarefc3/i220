@@ -9,7 +9,30 @@ enum {
   BCD_MASK = (1 << BCD_BITS) - 1,
 };
 
-// TODO: define utility functions here
+// define utility functions here
+int get_bcd_digit(Bcd num, int index) { 
+	//each digit is represented by 4 bits so 
+	//shift right by 4 times the index needed
+	//this situates the needed digit to the least significant 
+	//byte, but to get rid of all the other digits to the left, 
+	//must & it with 0xf to just get last digit 
+	return (num >> (index * 4)) & 0xf; 
+} 
+
+void set_bcd_digit(Bcd *num, int index, unsigned newDigit) { 
+	if (newDigit < 0 || newDigit > 9) { 
+		return 0; 
+	}
+	else { 
+		Bcd mask = (Bcd)0xf << (index * 4); //creates mask to zero out target digit 
+		*num &= ~mask; //makes target digit all 0s 
+		*num |= ((Bcd)(newDigit & 0xf) << (index * 4)); 
+		//shifts newDigit(first making sure only 4 bits by 
+		//&ing it with 1111, then shifting it to target index byte 
+		//then or this with a pointer to num to change the digit 
+	}
+
+}
 
 
 //remove this line when the project is complete
