@@ -34,9 +34,8 @@ void set_bcd_digit(Bcd *num, int index, unsigned newDigit) {
 
 }
 
-i
 //remove this line when the project is complete
-enum { TODO_ERR = -1 };
+//enum { TODO_ERR = -1 };
 
 /** Set *bcd to BCD encoding of binary (which has normal binary
  * representation).
@@ -51,15 +50,12 @@ enum { TODO_ERR = -1 };
 BcdError
 binary_to_bcd(Binary value, Bcd *bcd)
 {
-	if (sizeof(value) > sizeof(*bcd)) { 
-		return OVERFLOW_ERR;
+	if (sizeof(value) > sizeof(bcd)) { 
+		return OVERFLOW_ERR; 
 	}
 	else { 
 		*bcd = 0; 
-		if (value == 0) { 
-			set_bcd_digit(bcd, 0, 0); 
-			return; 
-		}
+		
 		unsigned index = 0; //index for bcd digits 
 		while (value > 0) { //repeats until value is 0 or less
 			unsigned digit = value % 10; //takes least significant digit
@@ -70,7 +66,12 @@ binary_to_bcd(Binary value, Bcd *bcd)
 			value /= 10; //divide value by 10 for next iteration 
 				     //to get next digit 
 		}
-		return NO_ERR; 
+		if (index > MAX_BCD_DIGITS) { 
+			return OVERFLOW_ERR; 
+		}
+		else { 
+			return NO_ERR; 
+		}
 	}
 }
 
@@ -87,7 +88,7 @@ binary_to_bcd(Binary value, Bcd *bcd)
 BcdError
 bcd_to_binary(Bcd bcd, Binary *binary)
 {
-  return TODO_ERR;
+  return -1;
 }
 
 /** Set *bcd to BCD encoding of decimal number corresponding to string
@@ -101,7 +102,7 @@ bcd_to_binary(Bcd bcd, Binary *binary)
 BcdError
 str_to_bcd(const char *s, const char **p, Bcd *bcd)
 {
-  return TODO_ERR;
+  return -1;
 }
 
 /** Convert bcd to a NUL-terminated string in buf[] without any
@@ -121,7 +122,7 @@ str_to_bcd(const char *s, const char **p, Bcd *bcd)
 BcdError
 bcd_to_str(Bcd bcd, char buf[], size_t buf_size, int *len)
 {
-  return TODO_ERR;
+  return -1;
 }
 
 /** Set *sum to the BCD representation of the sum of BCD int's n and n.
@@ -133,7 +134,7 @@ bcd_to_str(Bcd bcd, char buf[], size_t buf_size, int *len)
 BcdError
 bcd_add(Bcd n, Bcd m, Bcd *sum)
 {
-  return TODO_ERR;
+  return -1;
 }
 
 
@@ -146,5 +147,5 @@ bcd_add(Bcd n, Bcd m, Bcd *sum)
 BcdError
 bcd_multiply(Bcd n, Bcd m, Bcd *prod)
 {
-  return TODO_ERR;
+  return -1;
 }
