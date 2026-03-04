@@ -21,7 +21,7 @@ int get_bcd_digit(Bcd num, int index) {
 
 void set_bcd_digit(Bcd *num, int index, unsigned newDigit) { 
 	if (newDigit < 0 || newDigit > 9) { 
-		return 0; 
+		return; 
 	}
 	else { 
 		Bcd mask = (Bcd)0xf << (index * 4); //creates mask to zero out target digit 
@@ -34,7 +34,7 @@ void set_bcd_digit(Bcd *num, int index, unsigned newDigit) {
 
 }
 
-
+i
 //remove this line when the project is complete
 enum { TODO_ERR = -1 };
 
@@ -51,7 +51,27 @@ enum { TODO_ERR = -1 };
 BcdError
 binary_to_bcd(Binary value, Bcd *bcd)
 {
-  return TODO_ERR;
+	if (sizeof(value) > sizeof(*bcd)) { 
+		return OVERFLOW_ERR;
+	}
+	else { 
+		*bcd = 0; 
+		if (value == 0) { 
+			set_bcd_digit(bcd, 0, 0); 
+			return; 
+		}
+		unsigned index = 0; //index for bcd digits 
+		while (value > 0) { //repeats until value is 0 or less
+			unsigned digit = value % 10; //takes least significant digit
+			//of value by getting the remainder of dividing 
+			//by 10(bc decimal is base 10) 
+			set_bcd_digit(bcd, index, digit); //set targeted index of bcd to digit
+			index++; //increment index for changing bcd 
+			value /= 10; //divide value by 10 for next iteration 
+				     //to get next digit 
+		}
+		return NO_ERR; 
+	}
 }
 
 /** Set *binary to binary encoding of BCD value bcd.
