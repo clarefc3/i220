@@ -116,10 +116,14 @@ bcd_to_binary(Bcd bcd, Binary *binary)
 BcdError
 str_to_bcd(const char *s, const char **p, Bcd *bcd)
 {
-	int numDigits = 0; 
+	int numDigits = 0;
+	**p = s[0]; 
+	int bcdIndex = MAX_BCD_DIGITS - 1;       
 	while(p != NULL) { 
-		unsigned char d = **p; 
+		unsigned char d = p - '0'; 
+		set_bcd_digit(*bcd, bcdIndex, d); 
 		p++; //increment pointer to next character in string s
+		bcdIndex--; //decrement bcdIndex 
 		numDigits++; //increment numDigits to watch for overflow
 	}
 	if (numDigits > MAX_BCD_DIGITS) { 
