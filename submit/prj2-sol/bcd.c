@@ -116,7 +116,18 @@ bcd_to_binary(Bcd bcd, Binary *binary)
 BcdError
 str_to_bcd(const char *s, const char **p, Bcd *bcd)
 {
-  return -1;
+	int numDigits = 0; 
+	while(p != NULL) { 
+		unsigned char d = **p; 
+		p++; //increment pointer to next character in string s
+		numDigits++; //increment numDigits to watch for overflow
+	}
+	if (numDigits > MAX_BCD_DIGITS) { 
+		return OVERFLOW_ERR; 
+	}
+	else { 
+		return NO_ERR; 
+	}
 }
 
 /** Convert bcd to a NUL-terminated string in buf[] without any
