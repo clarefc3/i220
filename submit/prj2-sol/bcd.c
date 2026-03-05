@@ -88,14 +88,22 @@ binary_to_bcd(Binary value, Bcd *bcd)
 BcdError
 bcd_to_binary(Bcd bcd, Binary *binary)
 {
-  for (unsigned i = 0; i < MAX_BCD_DIGITS; i++) { 
-	  unsigned digit = get_bcd_digit(bcd, index); 
-	  if (digit < 0 || digit > 9) { 
-		  return BAD_VALUE_ERR; 
-	  }
-	  else { 
-		  //accumulate the digits into binary number 
-		  //, "shifting" it for each digit 
+	*binary = 0; 
+	for (unsigned i = MAX_BCD_DIGITS - 1; i >= 0; i--) { 
+		unsigned digit = get_bcd_digit(bcd, i); 
+		if (digit > 9) { 
+			*binary = 0; 
+			return BAD_VALUE_ERR; 
+		}
+		
+			*binary = (*binary * 10) + digit; 
+			//multiplying binary by 10 essentially left shifts 
+			////binary in a similar way to bit twiddling left shift,
+			//but instead of a base 2, its base 10 
+			////then add the digit from the bcd index 
+			return NO_ERR; 
+		
+	}
 }
 
 /** Set *bcd to BCD encoding of decimal number corresponding to string
