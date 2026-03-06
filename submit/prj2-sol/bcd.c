@@ -153,7 +153,28 @@ str_to_bcd(const char *s, const char **p, Bcd *bcd)
 BcdError
 bcd_to_str(Bcd bcd, char buf[], size_t buf_size, int *len)
 {
-  return -1;
+	int numDigits = 0;
+	for (int bcdIndex = 0; bcdIndex < MAX_BCD_DIGITS; bcdIndex++) { 
+		unsigned digit = get_bcd_digit(bcd, bcdIndex);
+		if (digit > 9) {
+			return BAD_VALUE_ERR;
+		}
+		else {
+			numDigits++; 
+		}
+	}
+	if ((numDigits + 1) > buf_size) {
+		return OVERFLOW_ERR;
+	}
+	else if (len != NULL){
+		snprintf(buf, MAX_BCD_DIGITS + 1, "%x", bcd); 
+		*len = buf_size - 1; 
+		return NO_ERR;
+	}
+	return NO_ERR; 
+
+
+
 }
 
 /** Set *sum to the BCD representation of the sum of BCD int's n and n.
