@@ -227,7 +227,6 @@ bcd_to_binary_tests(void)
 static void
 str_to_bcd_tests(void)
 {
-  return;  //TODO: remove this line to activate tests
   char name[MAX_TEST_NAME];
   for (int i = 0; i < sizeof(TESTS)/sizeof(TESTS[0]); i++) {
     const BcdInfo *t = TESTS[i];
