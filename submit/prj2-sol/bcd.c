@@ -117,6 +117,7 @@ BcdError
 str_to_bcd(const char *s, const char **p, Bcd *bcd)
 {
 	int numDigits = 0; 
+	*bcd = 0; 
 	while((*s <= '9') && (*s >= '0')) {
 		if (numDigits > MAX_BCD_DIGITS) {
 			return OVERFLOW_ERR;
@@ -154,6 +155,7 @@ BcdError
 bcd_to_str(Bcd bcd, char buf[], size_t buf_size, int *len)
 {
 	int numDigits = 0;
+	
 	for (int bcdIndex = 0; bcdIndex < MAX_BCD_DIGITS; bcdIndex++) { 
 		unsigned digit = get_bcd_digit(bcd, bcdIndex);
 		if (digit > 9) {
@@ -163,14 +165,18 @@ bcd_to_str(Bcd bcd, char buf[], size_t buf_size, int *len)
 			numDigits++; 
 		}
 	}
+	if (len != NULL) {
+	       if (bcd == 0) {
+			*len = 1; 
+	       }
+	       else { 
+		       *len = numDigits; 
+	       }
+	}
 	if ((numDigits + 1) > buf_size) {
 		return OVERFLOW_ERR;
 	}
-	snprintf(buf, (numDigits + 1), "%x", bcd); 
-	if (len != NULL){
-		len = numDigits; 
-		return NO_ERR;
-	}
+	snprintf(buf, buf_size, "%" BCD_FORMAT_MODIFIER "x", bcd); 
 	return NO_ERR; 
 }
 
