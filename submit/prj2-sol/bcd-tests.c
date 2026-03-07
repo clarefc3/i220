@@ -334,7 +334,6 @@ bcd_to_str_tests(void)
 static void
 bcd_add_tests(void)
 {
-  return;  //TODO: remove this line to activate tests
   char name[MAX_TEST_NAME];
   Bcd sum;
   Bcd expected;

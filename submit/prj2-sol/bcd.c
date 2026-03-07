@@ -182,20 +182,30 @@ bcd_to_str(Bcd bcd, char buf[], size_t buf_size, int *len)
 
 /** Set *sum to the BCD representation of the sum of BCD int's n and n.
  *
- *  Returns BAD_VALUE_ERR is n or m contains a BCD digit which is
+ *  Returns BAD_VALUE_ERR if n or m contains a BCD digit which is
  *  greater than 9, OVERFLOW_ERR on overflow, otherwise return NO_ERR.
  *  Note that *sum is undefined if the return value is not NO_ERR.
  */
 BcdError
 bcd_add(Bcd n, Bcd m, Bcd *sum)
 {
+	int currentCarry = 0; 
 	for (int bcdIndex = 0; bcdIndex < MAX_BCD_DIGITS; bcdIndex++) { 
 		unsigned nDigit = get_bcd_digit(n, bcdIndex); 
 		unsigned mDigit = get_bcd_digit(m, bcdIndex); 
-		if (digit > 9) { 
+		if ((nDigit > 9) || (mDigit > 9)) { 
 			return BAD_VALUE_ERR; 
 		}
+		else { 
+			int partsum = nDigit + mDigit + currentCarry; 
+			set_bcd_digit(sum, bcdIndex, partsum % 10);
+			currentCarry = partsum / 10; 
+			if ((bcdIndex == MAX_BCD_DIGITS - 1) && (currentCarry != 0)) { 
+					return OVERFLOW_ERR; 
+			}
+		}
 	}
+	return NO_ERR; 
 
 }
 
