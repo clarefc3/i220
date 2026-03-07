@@ -209,6 +209,17 @@ bcd_add(Bcd n, Bcd m, Bcd *sum)
 
 }
 
+/** Set *bcd to the BCD representation of the result of multiplying 
+ *  Bcd value n by BCD digit bcd_digit (in [0, 9]). 
+ *
+ *  Return BAD_VALUE_ERR if n or bcd_digit contains a BCD digit which
+ *  is greater than 9, OVERFLOW_ERR on overflow, otherwise return
+ *  NO_ERR. 
+ */
+static BcdError bcd_multiply_digit(Bcd n, unsigned bcd_digit, Bcd *bcd) { 
+
+	return NO_ERR; 
+}
 
 /** Set *sum to the BCD representation of the product of BCD int's n and n.
  *
