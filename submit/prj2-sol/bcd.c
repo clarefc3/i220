@@ -189,7 +189,14 @@ bcd_to_str(Bcd bcd, char buf[], size_t buf_size, int *len)
 BcdError
 bcd_add(Bcd n, Bcd m, Bcd *sum)
 {
-  return -1;
+	for (int bcdIndex = 0; bcdIndex < MAX_BCD_DIGITS; bcdIndex++) { 
+		unsigned nDigit = get_bcd_digit(n, bcdIndex); 
+		unsigned mDigit = get_bcd_digit(m, bcdIndex); 
+		if (digit > 9) { 
+			return BAD_VALUE_ERR; 
+		}
+	}
+
 }
 
 
