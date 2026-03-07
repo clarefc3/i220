@@ -166,15 +166,12 @@ bcd_to_str(Bcd bcd, char buf[], size_t buf_size, int *len)
 	if ((numDigits + 1) > buf_size) {
 		return OVERFLOW_ERR;
 	}
-	else if (len != NULL){
-		snprintf(buf, MAX_BCD_DIGITS + 1, "%x", bcd); 
-		*len = buf_size - 1; 
+	snprintf(buf, (numDigits + 1), "%x", bcd); 
+	if (len != NULL){
+		len = numDigits; 
 		return NO_ERR;
 	}
 	return NO_ERR; 
-
-
-
 }
 
 /** Set *sum to the BCD representation of the sum of BCD int's n and n.
