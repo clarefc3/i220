@@ -216,8 +216,27 @@ bcd_add(Bcd n, Bcd m, Bcd *sum)
  *  is greater than 9, OVERFLOW_ERR on overflow, otherwise return
  *  NO_ERR. 
  */
-static BcdError bcd_multiply_digit(Bcd n, unsigned bcd_digit, Bcd *bcd) { 
-
+static BcdError bcd_multiply_digit(Bcd n, unsigned bcd_digit, Bcd *bcd) {
+	//check bcd_digit has a valid digit 
+	if (bcd_digit > 9) {
+		return BAD_VALUE_ERR; 
+	}
+	//check each digit in n is a digit 
+	for (int i = 0; i < MAX_BCD_DIGITS; i++) {
+		if (get_bcd_digit(n, i) > 9) {
+			return BAD_VALUE_ERR; 
+		}
+	}
+	int currentCarry = 0; 
+	for (int i = 0; i < MAX_BCD_DIGITS; i++) {
+		unsigned nDigit = get_bcd_digit(n, i); 
+		int partProduct = (nDigit * bcd_digit) + currentCarry; 
+		set_bcd_digit(bcd, i, partProduct % 10); 
+		currentCarry = partProduct / 10; 
+		if ((i == MAX_BCD_DIGITS - 1) && (currentCarry != 0)) { 
+			return OVERFLOW_ERR; 
+		}
+	}
 	return NO_ERR; 
 }
 
