@@ -262,10 +262,14 @@ bcd_multiply(Bcd n, Bcd m, Bcd *prod)
 		}
 		else {
 			if (i == 0) {
-				bcd_multiply_digit(n, mDigit, prevPoint);
+				if (bcd_multiply_digit(n, mDigit, prevPoint) == OVERFLOW_ERR) { 
+					return OVERFLOW_ERR;
+				}
 			}
 			else {
-				bcd_multiply_digit(n, mDigit, partPoint);
+				if (bcd_multiply_digit(n, mDigit, partPoint) == OVERFLOW_ERR) { 
+					return OVERFLOW_ERR; 
+				}
 				bcd_add(prevProd, (partProd << 4), prevPoint);
 			}
 		}
