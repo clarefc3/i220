@@ -270,6 +270,6 @@ bcd_multiply(Bcd n, Bcd m, Bcd *prod)
 			}
 		}
 	}
-	*prod = prevProd; 
+	*prod = prevProd;
 	return NO_ERR; 
 }
