@@ -445,7 +445,6 @@ bcd_add_tests(void)
 static void
 bcd_multiply_tests(void)
 {
-  return;  //TODO: remove this line to activate tests
   char name[MAX_TEST_NAME];
   Bcd prod;
   Bcd expected;

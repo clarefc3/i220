@@ -240,14 +240,36 @@ static BcdError bcd_multiply_digit(Bcd n, unsigned bcd_digit, Bcd *bcd) {
 	return NO_ERR; 
 }
 
-/** Set *sum to the BCD representation of the product of BCD int's n and n.
+/** Set *prod to the BCD representation of the product of BCD int's n and m.
  *
- *  Returns BAD_VALUE_ERR is n or m contains a BCD digit which is
+ *  Returns BAD_VALUE_ERR if n or m contains a BCD digit which is
  *  greater than 9, OVERFLOW_ERR on overflow, otherwise return NO_ERR.
  *  Note that *prod is undefined if the return value is not NO_ERR.
  */
 BcdError
 bcd_multiply(Bcd n, Bcd m, Bcd *prod)
 {
-  return -1;
+	Bcd prevProd = 0; 
+	Bcd *prevPoint = &prevProd; 
+	Bcd partProd = 0;
+	Bcd *partPoint = &partProd; 
+
+	for (int i = 0; i < MAX_BCD_DIGITS; i++) {
+		unsigned nDigit = get_bcd_digit(n, i); 
+		unsigned mDigit = get_bcd_digit(m, i); 
+		if ((nDigit > 9) || (mDigit > 9)) {
+			return BAD_VALUE_ERR; 
+		}
+		else {
+			if (i == 0) {
+				bcd_multiply_digit(n, mDigit, prevPoint);
+			}
+			else {
+				bcd_multiply_digit(n, mDigit, partPoint);
+				bcd_add(prevProd, (partProd << 4), prevPoint);
+			}
+		}
+	}
+	*prod = prevProd; 
+	return NO_ERR; 
 }
