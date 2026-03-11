@@ -10,6 +10,12 @@ LDLIBS =
 multiple-defs: 	main.o f.o
 		$(CC) $(LDFLAGS) main.o f.o $(LDLIBS) -o $@
 
+main.o: 	main.c f.h  
+		gcc -std=c2x -g -Wall -c main.c
+
+f.o: 		f.c f.h 
+		gcc -std=c2x -g Wall -c f.c 
+
 .PHONY:		clean
 clean:
 		rm -f *.o multiple-defs *~
