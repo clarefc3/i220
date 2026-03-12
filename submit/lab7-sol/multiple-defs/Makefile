@@ -7,7 +7,7 @@ LDFLAGS =
 # this is the standard make variable to specify needed libraries using -l
 LDLIBS = 
 
-multiple-defs: 	main.o f.o
+multiple-defs: 	main.o f.o 
 		$(CC) $(LDFLAGS) main.o f.o $(LDLIBS) -o $@
 
 main.o: 	main.c f.h  
