@@ -1,0 +1,4 @@
+testgeom-dynamic.nm:                 U rect_area
+testgeom-dynamic.nm:                 U rect_perimeter
+testgeom-static.nm:00000000004019c6 T rect_area
+testgeom-static.nm:0000000000401933 T rect_perimeter
