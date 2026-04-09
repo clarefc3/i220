@@ -25,7 +25,22 @@ get_cpuid:
 #edi = op, rsi = eaxP, rdx = ebxP, rcx = edxP, r8 = ecxP	
 	.globl info_cpuid
 info_cpuid:
-	#TODO
+	push	%rbx            #must be preserved by callee
+        pushq   %r8             #ecxP; save because changed by cpuid 
+        pushq   %rcx            #edxP; save because changed by cpuid
+	pushq 	%rdx
+        movl 	%edi, %eax	#setup cpuid opcode to op
+        cpuid
+        #largest param in %eax
+        #12-char manufacturer string in ebx, edx, ecx.
+        movl	%eax, (%rsi)	#store eax cpuid result
+	popq 	%rax
+        movl	%ebx, (%rax)	#store ebx cpuid result
+        popq	%rax		#pop address for edxP
+        movl    %edx, (%rax)    #store edx cpuid result
+        popq    %rax		#pop address for ecxP
+        movl	%ecx, (%rax)	#store ecx cpuid result
+        pop     %rbx
 	ret
 	
 .section .note.GNU-stack,"",@progbits
