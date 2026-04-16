@@ -645,3 +645,23 @@ Lines executed:100.00% of 24
 exit
 
 Script done on 2026-04-16 14:53:11-04:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-04-16 15:15:36-04:00 [TERM="xterm" TTY="/dev/pts/7" COLUMNS="84" LINES="47"]
+[?2004h]0;ccalandra1@remote05: ~[01;32mccalandra1@remote05[00m:[01;34m~[00m$ [7mtime wc -l `find /etc -type f 2>/dev/null` 2>/dev/null | tail[27m [K[A[K]0;ccalandra1@remote05: ~[01;32mccalandra1@remote05[00m:[01;34m~[00m$ [7mtime wc -l `find /etc -type f 2>/dev/null` 2>/dev/null | tail[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ctime wc -l `find /etc -type f 2>/dev/null` 2>/dev/null | tail
+[?2004l      23 /etc/sysfs.conf
+       1 /etc/timezone
+       1 /etc/slurm/plugstack.conf
+     174 /etc/slurm/slurm.conf
+     150 /etc/hosts
+      41 /etc/ts.conf
+      47 /etc/ld.so.cache
+       1 /etc/debian_version
+    5501 /etc/dpkg-list
+  271736 total
+
+real	0m2.886s
+user	0m0.007s
+sys	0m0.230s
+[?2004h]0;ccalandra1@remote05: ~[01;32mccalandra1@remote05[00m:[01;34m~[00m$ [?2004l
+exit
+
+Script done on 2026-04-16 15:16:55-04:00 [COMMAND_EXIT_CODE="0"]
