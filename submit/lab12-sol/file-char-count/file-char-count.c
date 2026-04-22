@@ -17,11 +17,13 @@ main(int argc, const char *argv[])
   FILE *in = fopen(fName, "r");
   if (!in) {
     fprintf(stderr, "cannot read %s: %s\n", fName, strerror(errno));
+
     exit(1);
   }
   int count = 0;
   int c;
   while ((c = fgetc(in)) != EOF) count++;
   printf("%d\n", count);
+  fclose(in); 
   return 0;
 }
