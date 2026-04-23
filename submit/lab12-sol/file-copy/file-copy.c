@@ -29,7 +29,7 @@ do_copy(const char *inName, FILE *in, const char *outName, FILE *out)
     }
     if (ferror(in)) {
       fprintf(stderr, "i/o error reading from %s: %s\n", inName, strerror(errno)); 
-      return 2; 
+      return 1; 
     }
   }
   return 0;
