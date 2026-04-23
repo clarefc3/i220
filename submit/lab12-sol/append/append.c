@@ -10,16 +10,22 @@ static int
 do_copy(const char *inName, FILE *in, const char *outName, FILE *out)
 {
   int c;
+  int inErr = ferror(in); 
+  int outErr = ferror(out); 
   while ((c = fgetc(in)) != EOF) {
     if (fputc(c, out) == EOF) {
       fprintf(stderr, "error writing to %s: %s\n", outName, strerror(errno));
       return 1; //return rather than exit to ensure files closed
     }
+    if ((inErr == -1) || (outErr == -1)) {
+	    fprintf(stderr, "i/o error reading from %s: %s\n", inName, strerror(errno));
+	    return 1; 
+    }
   }
   return 0;
 }
 
-/** Copy file specified by first argument to file specified by
+/** Appends file specified by first argument to file specified by
  *  second argument.
  */
 int
@@ -36,7 +42,7 @@ main(int argc, const char *argv[])
     fprintf(stderr, "cannot read %s: %s\n", srcName, strerror(errno));
     exit(1);
   }
-  FILE *out = fopen(destName, "w");
+  FILE *out = fopen(destName, "a");
   if (!out) {
     fprintf(stderr, "cannot write %s: %s\n", destName, strerror(errno));
     exit(1);
