@@ -68,13 +68,54 @@ new_cache_sim(const CacheParams *params)
 void
 free_cache_sim(CacheSim *cache)
 {
-  //TODO
+	if (!cache) return;
+	unsigned n_sets = cache->n_sets;
+	for (unsigned i = 0; i < n_sets; i++) {
+		free(cache->sets[i].lines);
+	}
+	free(cache->sets);
+	free(cache);
 }
 
 /************************* Simulation Routine **************************/
 
+static inline unsigned 
+get_set_index(const CacheSim *cache, MemAddr addr)
+{
+	return (unsigned)((addr >> cache->params.n_blk_offset_bits) & cache->set_mask);
+}
 
-//TODO: add auxiliary function definitions as needed
+static inline MemAddr
+get_tag(const CacheSim *cache, MemAddr addr)
+{
+	return addr >> cache->tag_shift;
+}
+
+static inline MemAddr
+reconstruct_addr(const CacheSim *cache, MemAddr tag, unsigned set_idx)
+{
+	return (tag << cache->tag_shift) | ((MemAddr)set_idx << cache->params.n_blk_offset_bits);
+}
+
+static unsigned choose_victim(const CacheSim *cache, unsigned set_idx){
+	CacheSet *set = &cache->sets[set_idx];
+	unsigned E = cache->params.n_lines_per_set;
+	Replacement rep = cache->params.replacement;
+
+	if (rep == RANDOM_R) {
+		return (unsigned)(rand() % (int)E);
+	}
+
+	unsigned best = 0;
+	for (unsigned i = 1; i < E; i++) { 
+		unsigned long t_best = set->lines[best].time;
+		unsigned long t_i = set->lines[i].time;
+		if(rep == LRU_R ? (t_i < t_best) : (t_i > t_best)){
+			best = i;
+		}
+	}
+	return best;
+}
 
 
 /** Return result for reading (is_write == false) or writing (is_write == true)
