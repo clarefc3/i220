@@ -43,9 +43,25 @@ struct CacheSimImpl {
 CacheSim *
 new_cache_sim(const CacheParams *params)
 {
-  //TODO
-  CacheSim *cache = NULL;
-  return cache;
+	CacheSim *cache = malloc_chk(sizeof(CacheSim));
+	cache->params = *params;
+	cache->clock = 0;
+
+	unsigned n_sets = 1u << params->n_set_index_bits;
+	cache->n_sets = n_sets;
+
+	cache->set_mask = (unsigned long)(n_sets - 1);
+
+	cache->tag_shift = params->n_set_index_bits + params->n_blk_offset_bits;
+
+	cache->sets = malloc_chk(n_sets * sizeof(CacheSet));
+
+	unsigned E = params->n_lines_per_set;
+	for(unsigned i = 0; i < n_sets; i++) {
+		cache->sets[i].lines = calloc_chk(E, sizeof(CacheLine));
+	}
+
+	return cache;
 }
 
 /** Free all resources used by cache-simulation structure *cache */
