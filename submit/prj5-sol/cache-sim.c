@@ -6,6 +6,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 
 /************************** Type Definitions  **************************/
@@ -22,6 +23,7 @@ typedef struct {
 //struct for a cache set with multiple cache lines using struct CacheLine
 typedef struct { 
 	CacheLine *lines; 
+	unsigned next_idx;
 } CacheSet; 
 
 struct CacheSimImpl {
@@ -54,7 +56,7 @@ new_cache_sim(const CacheParams *params)
 
 	cache->tag_shift = params->n_set_index_bits + params->n_blk_offset_bits;
 
-	cache->sets = malloc_chk(n_sets * sizeof(CacheSet));
+	cache->sets = calloc_chk(n_sets, sizeof(CacheSet));
 
 	unsigned E = params->n_lines_per_set;
 	for(unsigned i = 0; i < n_sets; i++) {
@@ -144,16 +146,15 @@ cache_sim_result(CacheSim *cache, MemAddr access_addr, bool is_write)
 		}
 	}
 
-	for (unsigned i = 0; i < E; i++) {
-		CacheLine *line = &set->lines[i];
-		if (!line->is_valid) {
-			line->is_valid = true;
-			line->is_dirty = is_write;
-			line->tag = tag;
-			line->time = now;
-			result.status = CACHE_MISS_WITHOUT_REPLACE;
-			return result;
-		}
+	if (set->next_idx < E) {
+		unsigned slot = set->next_idx++;
+		CacheLine *line = &set->lines[slot];
+		line->is_valid = true;
+		line->is_dirty = is_write;
+		line->tag = tag;
+		line->time = now;
+		result.status = CACHE_MISS_WITHOUT_REPLACE;
+		return result;
 	}
 
 	unsigned victim_idx = choose_victim(cache, set_idx);
