@@ -124,7 +124,48 @@ static unsigned choose_victim(const CacheSim *cache, unsigned set_idx){
 CacheResult
 cache_sim_result(CacheSim *cache, MemAddr access_addr, bool is_write)
 {
-  //TODO
-  CacheResult result = { 0 };
-  return result;
+	CacheResult result = { 0 };
+	result.access_addr = access_addr;
+
+	unsigned set_idx = get_set_index(cache, access_addr);
+	MemAddr tag = get_tag(cache, access_addr);
+	CacheSet *set = &cache->sets[set_idx];
+	unsigned E = cache->params.n_lines_per_set;
+
+	unsigned long now = ++cache->clock;
+
+	for (unsigned i = 0; i < E; i++) {
+		CacheLine *line = &set->lines[i];
+		if (line->is_valid && line->tag == tag) {
+			if (is_write) line->is_dirty = true;
+			line->time = now;
+			result.status = CACHE_HIT;
+			return result;
+		}
+	}
+
+	for (unsigned i = 0; i < E; i++) {
+		CacheLine *line = &set->lines[i];
+		if (!line->is_valid) {
+			line->is_valid = true;
+			line->is_dirty = is_write;
+			line->tag = tag;
+			line->time = now;
+			result.status = CACHE_MISS_WITHOUT_REPLACE;
+			return result;
+		}
+	}
+
+	unsigned victim_idx = choose_victim(cache, set_idx);
+	CacheLine *victim = &set->lines[victim_idx];
+
+	result.status = CACHE_MISS_WITH_REPLACE;
+	result.replace_addr = reconstruct_addr(cache, victim->tag, set_idx);
+	result.is_dirty = victim->is_dirty;
+
+	victim->tag = tag;
+	victim->is_dirty = is_write;
+	victim->time = now;
+	
+	return result;
 }
