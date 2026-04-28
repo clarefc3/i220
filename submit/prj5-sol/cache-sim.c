@@ -11,11 +11,27 @@
 /************************** Type Definitions  **************************/
 
 
-//TODO: add auxiliary typedefs, enums, structs as needed
+//struct for a single cache line 
+typedef struct { 
+	bool is_valid; 	// true if line holds valid data 
+	bool is_dirty; 	// true if line has been written to before
+	MemAddr tag; 	
+	unsigned long time; 
+} CacheLine;
+
+//struct for a cache set with multiple cache lines using struct CacheLine
+typedef struct { 
+	CacheLine *lines; 
+} CacheSet; 
 
 struct CacheSimImpl {
-  //TODO
-  char REMOVE_ME;
+	CacheParams params;
+	CacheSet *sets;
+	unsigned long clock; 
+
+	unsigned n_sets;
+	unsigned long set_mask;
+	unsigned long tag_shift;
 };
 
 /******************** Creation / Destruction Routines ******************/
